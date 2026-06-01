@@ -1,0 +1,35 @@
+#  Paysagisme Studio
+
+> Application de gestion de devis pour professionnels du paysagisme
+
+---
+
+##  Installation
+
+Exécutez les commandes suivantes dans l'ordre :
+
+```bash
+# 1. Installation des dépendances
+composer install
+
+# 2. Configuration
+cp .env.example .env
+php artisan key:generate
+
+# 3. Base de données
+touch database/database.sqlite
+php artisan migrate
+
+# 4. Données de test
+php artisan db:seed --class=ClientSeeder
+php artisan db:seed --class=DevisSeeder
+
+# 5. Lancement
+php artisan serve
+
+##  Connexion
+		Rôle -	Email -	Mot de passe
+	-	Administrateur - admin@paysagisme.fr - admin1234
+	-	Client - jean.dupont@mail.fr - jean1234
+	-	Client - claire.martin@mail.fr - claire1234
+Accès : http://127.0.0.1:8000
